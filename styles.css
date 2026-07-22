@@ -1,0 +1,126 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%;
+  background: #0b0e14;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e7ecf3;
+  overflow: hidden;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #1a2030, #0b0e14 70%);
+}
+#canvas {
+  max-width: 100%; max-height: 100%;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  background: #000;
+}
+#video { display: none; }
+
+/* Overlay UI */
+#hud {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 14px; align-items: center;
+  padding: 10px 16px;
+  background: rgba(18,22,32,.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 999px;
+  z-index: 10;
+  font-size: 14px;
+  user-select: none;
+}
+#hud label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+input[type=range] { width: 110px; accent-color: #4aa8ff; }
+#status { opacity: .7; font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5c5c; }
+.dot.on { background: #47d16a; }
+
+/* Start screen */
+#start {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; text-align: center; padding: 24px;
+  background: radial-gradient(circle at 50% 40%, #141a28, #080a10);
+}
+#start h1 { font-size: clamp(28px, 5vw, 52px); margin: 0; letter-spacing: -.02em; }
+#start h1 .emo { filter: drop-shadow(0 4px 10px rgba(74,168,255,.4)); }
+#start p { max-width: 480px; opacity: .75; line-height: 1.5; margin: 0; }
+#go {
+  appearance: none; border: none; cursor: pointer;
+  font-size: 18px; font-weight: 600;
+  color: #06121f;
+  padding: 14px 34px; border-radius: 999px;
+  background: linear-gradient(180deg, #6cbcff, #3a92f0);
+  box-shadow: 0 10px 30px rgba(74,168,255,.4);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#go:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(74,168,255,.5); }
+#go:active { transform: translateY(0); }
+#err { color: #ff8080; min-height: 20px; font-size: 14px; }
+.spinner {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.2); border-top-color: #4aa8ff;
+  animation: spin 1s linear infinite; display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hidden { display: none !important; }
+
+/* Capture button */
+#shot {
+  appearance: none; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: #06121f;
+  padding: 7px 14px; border-radius: 999px;
+  background: linear-gradient(180deg, #6cbcff, #3a92f0);
+  box-shadow: 0 4px 14px rgba(74,168,255,.35);
+  transition: transform .1s ease;
+}
+#shot:hover { transform: translateY(-1px); }
+#shot:active { transform: translateY(0); }
+
+/* Shutter flash */
+#flash {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none;
+  background: #fff; opacity: 0;
+}
+#flash.fire { animation: flash .4s ease-out; }
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+/* Timer stepper */
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button {
+  appearance: none; cursor: pointer;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,255,255,.1); color: #e7ecf3;
+  border: 1px solid rgba(255,255,255,.18);
+  font-size: 17px; line-height: 1; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .1s ease;
+}
+.stepper button:hover { background: rgba(255,255,255,.22); }
+.stepper button:active { transform: scale(.92); }
+.stepper button:disabled { opacity: .3; cursor: default; }
+#tVal {
+  min-width: 30px; text-align: center;
+  font-variant-numeric: tabular-nums; font-weight: 600;
+}
+
+/* Countdown */
+#countdown {
+  position: fixed; inset: 0; z-index: 25; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+#countdown span {
+  font-size: clamp(120px, 30vw, 320px); font-weight: 800;
+  color: #fff; text-shadow: 0 8px 40px rgba(0,0,0,.6), 0 0 30px rgba(74,168,255,.7);
+  animation: pop 1s ease-out forwards;
+}
+@keyframes pop {
+  0%   { transform: scale(.4); opacity: 0; }
+  20%  { transform: scale(1);  opacity: 1; }
+  80%  { transform: scale(1);  opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
