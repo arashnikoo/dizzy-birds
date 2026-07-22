@@ -39,7 +39,13 @@ The first run downloads the face detection model and wasm runtime from a CDN, so
 
 ## How it works
 
-The whole app is a single `index.html` file with no build step.
+There is no build step. The app is plain static files:
+
+```
+index.html      markup
+styles.css      styling
+app/app.js      detection, tracking, bird rendering, capture
+```
 
 Each frame the webcam image is drawn to a canvas, then MediaPipe returns a bounding box per face. Boxes are smoothed and matched across frames so orbits stay stable, and a face must be detected for several consecutive frames before it earns birds, which filters out false positives.
 
